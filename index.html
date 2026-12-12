@@ -24,13 +24,15 @@ main {
     margin: 0 auto;
 }
 
+/* 전체 배경 */
+
 .background {
     display: block;
     width: 100%;
     height: auto;
 }
 
-/* 단독 이벤트 배너 */
+/* 중간 단독 이벤트 배너 */
 
 .event-banner {
     position: absolute;
@@ -43,6 +45,71 @@ main {
     z-index: 2;
 }
 
+/* 카카오톡 버튼 */
+
+.kakao {
+    position: absolute;
+    top: 50.7%;
+    left: 4.5%;
+    width: 44%;
+    height: 3%;
+    border-radius: 40px;
+    z-index: 5;
+}
+
+/* 텔레그램 버튼 */
+
+.telegram {
+    position: absolute;
+    top: 50.7%;
+    left: 52%;
+    width: 44%;
+    height: 3%;
+    border-radius: 40px;
+    z-index: 5;
+}
+
+/* 하단 배너 공통 크기 */
+
+.banner {
+    position: absolute;
+    left: 25%;
+    width: 50%;
+    height: 6%;
+    border-radius: 15px;
+    overflow: hidden;
+    z-index: 3;
+}
+
+.banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+/* 하단 배너 5개 위치 */
+
+.banner1 {
+    top: 55.1%;
+}
+
+.banner2 {
+    top: 62%;
+}
+
+.banner3 {
+    top: 68.9%;
+}
+
+.banner4 {
+    top: 75.8%;
+}
+
+.banner5 {
+    top: 82.7%;
+}
+
 </style>
 </head>
 
@@ -51,14 +118,78 @@ main {
 <main>
 
     <!-- 전체 배경 -->
+
     <img class="background"
          src="./bongjun.png"
          alt="봉준">
 
-    <!-- 단독 이벤트 배너 -->
+
+    <!-- 중간 단독 이벤트 배너 -->
+
     <img class="event-banner"
          src="./main_banner_rounded.webp"
          alt="봉준 단독 이벤트">
+
+
+    <!-- 카카오톡 링크 입력 위치 -->
+
+    <a class="kakao"
+       href="#"
+       aria-label="카카오톡 바로가기">
+    </a>
+
+
+    <!-- 텔레그램 링크 입력 위치 -->
+
+    <a class="telegram"
+       href="#"
+       aria-label="텔레그램 바로가기">
+    </a>
+
+
+    <!-- 하단 1번 배너 / 링크 입력 위치 -->
+
+    <a class="banner banner1" href="#">
+        <img src="./NERA.webp"
+             alt="NERA"
+             onerror="this.style.display='none'">
+    </a>
+
+
+    <!-- 하단 2번 배너 / 링크 입력 위치 -->
+
+    <a class="banner banner2" href="#">
+        <img src="./banner2.webp"
+             alt="배너 2"
+             onerror="this.style.display='none'">
+    </a>
+
+
+    <!-- 하단 3번 배너 / 링크 입력 위치 -->
+
+    <a class="banner banner3" href="#">
+        <img src="./banner3.webp"
+             alt="배너 3"
+             onerror="this.style.display='none'">
+    </a>
+
+
+    <!-- 하단 4번 배너 / 링크 입력 위치 -->
+
+    <a class="banner banner4" href="#">
+        <img src="./banner4.webp"
+             alt="배너 4"
+             onerror="this.style.display='none'">
+    </a>
+
+
+    <!-- 하단 5번 배너 / 링크 입력 위치 -->
+
+    <a class="banner banner5" href="#">
+        <img src="./banner5.webp"
+             alt="배너 5"
+             onerror="this.style.display='none'">
+    </a>
 
 </main>
 
