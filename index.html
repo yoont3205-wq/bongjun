@@ -4,10 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>봉준</title>
-<script>
-    window.location.replace("./bongjun.html");
-</script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080706;
+}
+
+main {
+    position: relative;
+    width: 100%;
+    max-width: 1024px;
+    margin: 0 auto;
+}
+
+.background {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+</style>
 </head>
+
 <body>
+
+<main>
+    <img class="background"
+         id="background"
+         alt="봉준">
+</main>
+
+<script>
+fetch("./bongjun.html")
+    .then(response => {
+        if (!response.ok) throw new Error("Image load failed");
+        return response.blob();
+    })
+    .then(blob => {
+        const image = new Blob([blob], {
+            type: "image/png"
+        });
+
+        document.getElementById("background").src =
+            URL.createObjectURL(image);
+    })
+    .catch(console.error);
+</script>
+
 </body>
 </html>
