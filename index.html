@@ -5,112 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>봉준</title>
 
-/* ===== 황금빛 애니메이션 효과 ===== */
-
-/* 금가루 레이어 */
-
-.gold-layer {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 30;
-}
-
-/* 금가루 입자 */
-
-.gold-particle {
-    position: absolute;
-    top: -15px;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        #fff9d6 0%,
-        #ffd369 35%,
-        #d89b24 65%,
-        transparent 100%
-    );
-    box-shadow: 0 0 6px #ffce55;
-    animation: goldFall linear infinite;
-}
-
-/* 금가루 이동 */
-
-@keyframes goldFall {
-    0% {
-        transform: translate(0, 0);
-        opacity: 0;
-    }
-
-    10% {
-        opacity: 0.8;
-    }
-
-    45% {
-        opacity: 0.35;
-    }
-
-    75% {
-        opacity: 0.7;
-    }
-
-    100% {
-        transform: translate(70px, 110vh);
-        opacity: 0;
-    }
-}
-
-/* 버튼 및 배너 발광 준비 */
-
-.kakao,
-.telegram,
-.banner {
-    transition:
-        box-shadow 0.35s ease,
-        filter 0.35s ease;
-}
-
-/* 마우스 올렸을 때 황금빛 효과 */
-
-@media (hover: hover) {
-
-    .kakao:hover,
-    .telegram:hover,
-    .banner:hover {
-        box-shadow:
-            0 0 5px 2px #ffe5a0,
-            0 0 15px 3px #ffbf36,
-            0 0 30px 5px rgba(255, 174, 0, 0.45),
-            inset 0 0 10px rgba(255, 215, 100, 0.3);
-
-        filter: brightness(1.12);
-    }
-}
-
-/* 모바일 터치 효과 */
-
-.kakao:active,
-.telegram:active,
-.banner:active {
-    box-shadow:
-        0 0 8px #ffe5a0,
-        0 0 20px #ffbf36;
-}
-
-/* 움직임 최소화 설정 대응 */
-
-@media (prefers-reduced-motion: reduce) {
-    .gold-layer {
-        display: none;
-    }
-
-    .kakao,
-    .telegram,
-    .banner {
-        transition: none;
-    }
-}
-    
 <style>
 
 * {
@@ -216,6 +110,117 @@ main {
     top: 82.7%;
 }
 
+
+/* ===== 황금빛 애니메이션 효과 ===== */
+
+/* 금가루 레이어 */
+
+.gold-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 30;
+}
+
+/* 금가루 입자 */
+
+.gold-particle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #fff9d6 0%,
+        #ffd369 35%,
+        #d89b24 65%,
+        transparent 100%
+    );
+
+    box-shadow: 0 0 6px #ffce55;
+    animation: goldFall linear infinite;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+/* 금가루 이동 */
+
+@keyframes goldFall {
+
+    0% {
+        transform: translate(0, 0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    45% {
+        opacity: 0.35;
+    }
+
+    75% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate(70px, 110vh);
+        opacity: 0;
+    }
+}
+
+/* 버튼 및 배너 발광 준비 */
+
+.kakao,
+.telegram,
+.banner {
+    transition:
+        box-shadow 0.35s ease,
+        filter 0.35s ease;
+}
+
+/* 마우스를 올렸을 때 황금빛 효과 */
+
+@media (hover: hover) {
+
+    .kakao:hover,
+    .telegram:hover,
+    .banner:hover {
+        box-shadow:
+            0 0 5px 2px #ffe5a0,
+            0 0 15px 3px #ffbf36,
+            0 0 30px 5px rgba(255, 174, 0, 0.45),
+            inset 0 0 10px rgba(255, 215, 100, 0.3);
+
+        filter: brightness(1.12);
+    }
+}
+
+/* 모바일 터치 효과 */
+
+.kakao:active,
+.telegram:active,
+.banner:active {
+    box-shadow:
+        0 0 8px #ffe5a0,
+        0 0 20px #ffbf36;
+}
+
+/* 움직임 최소화 설정 대응 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gold-layer {
+        display: none;
+    }
+
+    .kakao,
+    .telegram,
+    .banner {
+        transition: none;
+    }
+}
+
 </style>
 </head>
 
@@ -255,7 +260,9 @@ main {
 
     <!-- 하단 1번 배너 / 링크 입력 위치 -->
 
-    <a class="banner banner1" href="https://m337-1.com/?icd=op77&reg=1">
+    <a class="banner banner1"
+       href="https://m337-1.com/?icd=op77&reg=1">
+
         <img src="./bnera1.webp"
              alt="NERA"
              onerror="this.style.display='none'">
@@ -264,7 +271,9 @@ main {
 
     <!-- 하단 2번 배너 / 링크 입력 위치 -->
 
-    <a class="banner banner2" href="https://bwk333.com/?icd=op77&reg=1">
+    <a class="banner banner2"
+       href="https://bwk333.com/?icd=op77&reg=1">
+
         <img src="./bbanner2.webp"
              alt="배너 2"
              onerror="this.style.display='none'">
@@ -273,7 +282,9 @@ main {
 
     <!-- 하단 3번 배너 / 링크 입력 위치 -->
 
-    <a class="banner banner3" href="https://btl-88.com/?icd=op77&reg=1">
+    <a class="banner banner3"
+       href="https://btl-88.com/?icd=op77&reg=1">
+
         <img src="./bbanner3.webp"
              alt="배너 3"
              onerror="this.style.display='none'">
@@ -282,7 +293,9 @@ main {
 
     <!-- 하단 4번 배너 / 링크 입력 위치 -->
 
-    <a class="banner banner4" href="https://tsn79.com/?icd=op77&reg=1">
+    <a class="banner banner4"
+       href="https://tsn79.com/?icd=op77&reg=1">
+
         <img src="./bbanner4.webp"
              alt="배너 4"
              onerror="this.style.display='none'">
@@ -291,15 +304,68 @@ main {
 
     <!-- 하단 5번 배너 / 링크 입력 위치 -->
 
-    <a class="banner banner5" href="#">
+    <a class="banner banner5"
+       href="#">
+
         <img src="./bbanner5.webp"
              alt="배너 5"
              onerror="this.style.display='none'">
     </a>
 
-<div class="gold-layer" id="goldLayer" aria-hidden="true"></div>
-    
+
+    <!-- 황금빛 금가루 레이어 -->
+
+    <div class="gold-layer"
+         id="goldLayer"
+         aria-hidden="true">
+    </div>
+
 </main>
+
+
+<!-- 황금빛 금가루 작동 코드 -->
+
+<script>
+
+(function () {
+
+    const layer = document.getElementById("goldLayer");
+
+    if (!layer || window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) return;
+
+    const count = window.innerWidth < 768 ? 18 : 32;
+
+    for (let i = 0; i < count; i++) {
+
+        const particle = document.createElement("span");
+
+        particle.className = "gold-particle";
+
+        const size = 1.5 + Math.random() * 3;
+
+        particle.style.width = size + "px";
+        particle.style.height = size + "px";
+
+        particle.style.left =
+            Math.random() * 100 + "%";
+
+        particle.style.top =
+            Math.random() * 100 + "%";
+
+        particle.style.animationDuration =
+            (10 + Math.random() * 15) + "s";
+
+        particle.style.animationDelay =
+            (-Math.random() * 25) + "s";
+
+        layer.appendChild(particle);
+    }
+
+})();
+
+</script>
 
 </body>
 </html>
