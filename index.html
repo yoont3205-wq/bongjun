@@ -5,6 +5,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>봉준</title>
 
+/* ===== 황금빛 애니메이션 효과 ===== */
+
+/* 금가루 레이어 */
+
+.gold-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 30;
+}
+
+/* 금가루 입자 */
+
+.gold-particle {
+    position: absolute;
+    top: -15px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #fff9d6 0%,
+        #ffd369 35%,
+        #d89b24 65%,
+        transparent 100%
+    );
+    box-shadow: 0 0 6px #ffce55;
+    animation: goldFall linear infinite;
+}
+
+/* 금가루 이동 */
+
+@keyframes goldFall {
+    0% {
+        transform: translate(0, 0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    45% {
+        opacity: 0.35;
+    }
+
+    75% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate(70px, 110vh);
+        opacity: 0;
+    }
+}
+
+/* 버튼 및 배너 발광 준비 */
+
+.kakao,
+.telegram,
+.banner {
+    transition:
+        box-shadow 0.35s ease,
+        filter 0.35s ease;
+}
+
+/* 마우스 올렸을 때 황금빛 효과 */
+
+@media (hover: hover) {
+
+    .kakao:hover,
+    .telegram:hover,
+    .banner:hover {
+        box-shadow:
+            0 0 5px 2px #ffe5a0,
+            0 0 15px 3px #ffbf36,
+            0 0 30px 5px rgba(255, 174, 0, 0.45),
+            inset 0 0 10px rgba(255, 215, 100, 0.3);
+
+        filter: brightness(1.12);
+    }
+}
+
+/* 모바일 터치 효과 */
+
+.kakao:active,
+.telegram:active,
+.banner:active {
+    box-shadow:
+        0 0 8px #ffe5a0,
+        0 0 20px #ffbf36;
+}
+
+/* 움직임 최소화 설정 대응 */
+
+@media (prefers-reduced-motion: reduce) {
+    .gold-layer {
+        display: none;
+    }
+
+    .kakao,
+    .telegram,
+    .banner {
+        transition: none;
+    }
+}
+    
 <style>
 
 * {
@@ -191,6 +297,8 @@ main {
              onerror="this.style.display='none'">
     </a>
 
+<div class="gold-layer" id="goldLayer" aria-hidden="true"></div>
+    
 </main>
 
 </body>
