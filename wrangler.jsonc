@@ -1,1 +1,17 @@
-
+{
+    "name": "bongjun",
+    "main": "worker.js",
+    "compatibility_date": "2026-12-12",
+    "workers_dev": true,
+    "assets": {
+        "directory": ".",
+        "binding": "ASSETS"
+    },
+    "d1_databases": [
+        {
+            "binding": "DB",
+            "database_name": "bongjun-visitors",
+            "database_id": "e2cd75ff-daa9-4283-a04a-1ed515d199e7"
+        }
+    ]
+}
