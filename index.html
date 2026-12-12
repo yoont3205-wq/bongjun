@@ -32,6 +32,37 @@ main {
     height: auto;
 }
 
+/* 실시간 총 방문자수 */
+
+.visitor-count {
+    position: absolute;
+    top: 20.45%;
+    left: 44%;
+    width: 21%;
+    height: 1.1%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    color: #ffe5a0;
+
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: clamp(10px, 2vw, 19px);
+    font-weight: 700;
+    font-style: italic;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+
+    text-shadow:
+        0 0 4px #d69b28,
+        0 1px 2px #000000;
+
+    pointer-events: none;
+    z-index: 10;
+}
+
 /* 중간 단독 이벤트 배너 */
 
 .event-banner {
@@ -235,6 +266,12 @@ main {
          alt="봉준">
 
 
+    <!-- 실시간 총 방문자수 -->
+
+    <div class="visitor-count"
+         id="visitorCount">---</div>
+
+
     <!-- 중간 단독 이벤트 배너 -->
 
     <img class="event-banner"
@@ -323,9 +360,89 @@ main {
 </main>
 
 
-<!-- 황금빛 금가루 작동 코드 -->
-
 <script>
+
+/* ===== 실시간 방문자수 집계 ===== */
+
+async function updateVisitorCount() {
+
+    const counter = document.getElementById("visitorCount");
+
+    try {
+
+        let visitorId = localStorage.getItem(
+            "bongjun_visitor_id"
+        );
+
+        if (!visitorId) {
+
+            visitorId = crypto.randomUUID();
+
+            localStorage.setItem(
+                "bongjun_visitor_id",
+                visitorId
+            );
+        }
+
+        const response = await fetch("/api/visit", {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                visitorId: visitorId
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Visitor API error");
+        }
+
+        const data = await response.json();
+
+        counter.textContent =
+            Number(data.total).toLocaleString("ko-KR");
+
+    } catch (error) {
+
+        console.error("방문자수 집계 오류:", error);
+
+        counter.textContent = "---";
+    }
+}
+
+updateVisitorCount();
+
+
+/* ===== 방문자수 자동 갱신 ===== */
+
+async function refreshVisitorCount() {
+
+    try {
+
+        const response = await fetch("/api/visitors", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        document.getElementById("visitorCount").textContent =
+            Number(data.total).toLocaleString("ko-KR");
+
+    } catch (error) {
+
+        console.error("방문자수 갱신 오류:", error);
+    }
+}
+
+setInterval(refreshVisitorCount, 30000);
+
+
+/* ===== 황금빛 금가루 작동 코드 ===== */
 
 (function () {
 
